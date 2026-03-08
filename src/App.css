@@ -1,0 +1,335 @@
+:root {
+  --app-font: 'Quicksand', 'Lato', sans-serif;
+  --neutral-color: #fdfdfd;
+  --app-bg: radial-gradient(circle at top, #fdf2ff 0, #eef2ff 45%, #e0f2fe 100%);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(148, 163, 184, 0.45);
+  --text-main: #0f172a;
+  --text-subtle: #64748b;
+  --accent: #4c1d95;
+  --accent-soft: #ede9fe;
+  --accent-strong: #7c3aed;
+  --danger: #b91c1c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--app-font);
+  background: var(--app-bg);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.App {
+  font-family: var(--app-font);
+  text-align: center;
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+  max-width: 1100px;
+  padding: 2rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.App h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+  color: var(--text-main);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-subtle);
+}
+
+/* editor panel for adding/editing wheel blocks */
+.editor {
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  width: 100%;
+  max-width: 520px;
+  border-radius: 1rem;
+  text-align: left;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 18px 40px rgba(15, 23, 42, 0.09),
+    0 0 0 1px rgba(148, 163, 184, 0.18);
+}
+
+.editor h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  color: var(--text-main);
+}
+
+.editor-helper {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+}
+
+.editor-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.editor-row input[type='text'],
+.editor-row input[type='number'] {
+  border-radius: 0.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.85rem;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+.editor-row input[type='text'] {
+  flex: 1;
+}
+
+.editor-row input[type='number'] {
+  width: 60px;
+  text-align: center;
+}
+
+.editor-row input:focus {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.5);
+  background-color: #ffffff;
+}
+
+.editor-row button {
+  border-radius: 999px;
+  border: none;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(239, 68, 68, 0.06);
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.editor-row button:hover {
+  background: rgba(239, 68, 68, 0.14);
+  transform: translateY(-1px);
+}
+
+.editor-row button:active {
+  transform: translateY(0);
+}
+
+.editor button {
+  margin-top: 0.75rem;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent-strong), #3b82f6);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(55, 65, 81, 0.35);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(31, 41, 55, 0.45);
+  filter: brightness(1.03);
+}
+
+.primary-button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(31, 41, 55, 0.4);
+}
+
+.layout-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.wheel-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.wheel-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+}
+
+/* Overlay with Backdrop Blur */
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(8px); /* Modern frosted glass effect */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1.25rem;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* The Dialog Box */
+.result-dialog {
+  background: #ffffff;
+  border-radius: 1.5rem;
+  max-width: 400px;
+  width: 100%;
+  padding: 2.5rem 2rem;
+  position: relative;
+  text-align: center;
+  
+  /* Soft shadow + subtle border */
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  
+  /* Entry animation */
+  animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Animated Success Glow */
+.result-dialog::before {
+  content: '✨';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.5rem;
+  filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.5));
+}
+
+.result-dialog h2 {
+  margin: 0.5rem 0;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, var(--accent-strong), #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.result-dialog p {
+  margin: 1rem 0 2rem;
+  font-size: 1.1rem;
+  color: var(--text-subtle);
+}
+
+/* Style for the actual winning text */
+.result-dialog strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--text-main);
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: var(--accent-soft);
+  border-radius: 0.75rem;
+  border: 2px dashed var(--accent-strong);
+}
+
+.result-close-button {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 0.75rem;
+  border: none;
+  background: var(--text-main);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.result-close-button:hover {
+  background: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.8) translateY(20px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1) translateY(0); 
+  }
+}
+
+@media (min-width: 768px) {
+  .App {
+    padding: 2.5rem 2.75rem 3rem;
+  }
+
+  .layout-main {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+
+  .editor {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 600px) {
+  .App {
+    padding-inline: 1rem;
+  }
+
+  .editor {
+    padding-inline: 1.1rem;
+  }
+}
